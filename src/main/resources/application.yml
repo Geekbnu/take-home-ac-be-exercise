@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: weather-aggregation-service
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=15m
+
+server:
+  port: 8080
+
+weather:
+  api:
+    nominatim:
+      base-url: https://nominatim.openstreetmap.org
+      connect-timeout: 5000
+      read-timeout: 10000
+    open-meteo:
+      base-url: https://api.open-meteo.com
+      connect-timeout: 5000
+      read-timeout: 10000
+  cache:
+    ttl-minutes: 15
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+logging:
+  level:
+    com.weather: DEBUG
+    org.springframework.web: INFO
